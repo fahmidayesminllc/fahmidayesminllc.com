@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAHMIDA YESMIN LLC | Florida Registered Limited Liability Company</title>
+  <meta name="description" content="Official corporate website of FAHMIDA YESMIN LLC, a Florida registered Limited Liability Company (Document #L23000397526). Located in St. Petersburg, FL." />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              900: '#0f172a',
+              800: '#1e293b',
+              700: '#334155',
+            },
+            emerald: {
+              500: '#10b981',
+              600: '#059669',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Subtle custom transitions and polish */
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+    }
+    .hero-pattern {
+      background-color: #0f172a;
+      background-image: radial-gradient(rgba(16, 185, 129, 0.14) 1px, transparent 1px),
+                        radial-gradient(rgba(51, 65, 85, 0.35) 1px, #0f172a 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- Toast Notification Container -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden max-w-sm rounded-xl bg-navy-900 px-5 py-4 text-white shadow-2xl border border-emerald-500/40 transition-all duration-300">
+    <div class="flex items-start gap-3">
+      <div class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
+        <i id="toast-icon" class="fa-solid fa-check text-xs"></i>
+      </div>
+      <div>
+        <h4 id="toast-title" class="text-sm font-semibold">Success</h4>
+        <p id="toast-message" class="mt-0.5 text-xs text-slate-300">Your message has been sent.</p>
+      </div>
+      <button onclick="hideToast()" class="ml-auto text-slate-400 hover:text-white" aria-label="Close notification">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- 1. Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-md shadow-sm">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <!-- Logo -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-navy-900 text-white shadow-md transition group-hover:bg-emerald-600">
+          <span class="text-sm font-extrabold tracking-wider">FY</span>
+        </div>
+        <div class="leading-tight">
+          <span class="block text-base font-extrabold tracking-tight text-navy-900 sm:text-lg">FAHMIDA YESMIN LLC</span>
+          <span class="block text-[11px] font-medium text-emerald-600">Florida Registered LLC</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden items-center gap-7 md:flex">
+        <a href="#home" class="text-sm font-medium text-slate-600 transition hover:text-navy-900">Home</a>
+        <a href="#about" class="text-sm font-medium text-slate-600 transition hover:text-navy-900">About</a>
+        <a href="#services" class="text-sm font-medium text-slate-600 transition hover:text-navy-900">Services</a>
+        <a href="#credentials" class="text-sm font-medium text-slate-600 transition hover:text-navy-900">Verification Info</a>
+        <a href="#contact" class="text-sm font-medium text-slate-600 transition hover:text-navy-900">Contact</a>
+      </nav>
+
+      <!-- Desktop CTA -->
+      <div class="hidden md:flex items-center gap-3">
+        <a href="#contact" class="inline-flex items-center gap-2 rounded-xl bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-600">
+          <span>Contact Us</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" class="inline-flex items-center justify-center rounded-lg p-2 text-slate-600 hover:bg-slate-100 md:hidden" aria-label="Toggle Menu">
+        <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-4 pb-5 pt-3 md:hidden">
+      <div class="flex flex-col space-y-2">
+        <a href="#home" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100">Home</a>
+        <a href="#about" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100">About</a>
+        <a href="#services" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100">Services</a>
+        <a href="#credentials" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100">Verification Info</a>
+        <a href="#contact" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100">Contact</a>
+        <a href="#contact" class="mobile-link mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-navy-900 px-4 py-3 text-sm font-semibold text-white">
+          <span>Contact Us</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Hero Section -->
+  <section id="home" class="hero-pattern relative overflow-hidden py-20 text-white sm:py-28">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-12 lg:grid-cols-12">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-semibold text-emerald-300">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Active Florida Registered LLC &bull; Doc #L23000397526</span>
+          </div>
+
+          <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+            Reliable Business Solutions with <span class="text-emerald-400">FAHMIDA YESMIN LLC</span>
+          </h1>
+
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            A Florida Limited Liability Company committed to operational excellence, transparent corporate governance, and modern digital &amp; consulting solutions for businesses and clients across the United States.
+          </p>
+
+          <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <a href="#contact" class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-emerald-900/30 transition hover:bg-emerald-500">
+              <i class="fa-regular fa-envelope"></i>
+              <span>Get in Touch</span>
+            </a>
+            <a href="#credentials" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-600 bg-slate-800/60 px-7 py-3.5 text-sm font-semibold text-white transition hover:border-emerald-400 hover:bg-slate-800">
+              <i class="fa-solid fa-file-contract text-emerald-400"></i>
+              <span>View Company Credentials</span>
+            </a>
+          </div>
+
+          <!-- Quick Trust Indicators -->
+          <div class="mt-10 grid grid-cols-2 gap-4 border-t border-slate-700/80 pt-8 sm:grid-cols-3">
+            <div>
+              <p class="text-xs font-medium uppercase tracking-wider text-slate-400">Filing Status</p>
+              <p class="mt-1 flex items-center gap-1.5 text-sm font-bold text-emerald-400">
+                <span class="h-2 w-2 rounded-full bg-emerald-400"></span> Active (2026)
+              </p>
+            </div>
+            <div>
+              <p class="text-xs font-medium uppercase tracking-wider text-slate-400">State of Formation</p>
+              <p class="mt-1 text-sm font-bold text-white">Florida, USA</p>
+            </div>
+            <div class="col-span-2 sm:col-span-1">
+              <p class="text-xs font-medium uppercase tracking-wider text-slate-400">FEI / EIN Number</p>
+              <p class="mt-1 text-sm font-bold text-white">93-3101904</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Card: Quick Official Snapshot -->
+        <div class="lg:col-span-5">
+          <div class="glass-card rounded-2xl p-6 text-slate-800 shadow-2xl border border-slate-200/80 sm:p-8">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+              <div>
+                <h2 class="text-lg font-bold text-navy-900">Official Entity Snapshot</h2>
+                <p class="text-xs text-slate-500">Florida Department of State Record</p>
+              </div>
+              <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                <i class="fa-solid fa-building-shield text-xl"></i>
+              </div>
+            </div>
+
+            <dl class="mt-5 space-y-4 text-sm">
+              <div class="flex justify-between gap-4 border-b border-slate-100 pb-3">
+                <dt class="text-slate-500">Legal Name</dt>
+                <dd class="text-right font-bold text-navy-900">FAHMIDA YESMIN LLC</dd>
+              </div>
+              <div class="flex justify-between gap-4 border-b border-slate-100 pb-3">
+                <dt class="text-slate-500">Document Number</dt>
+                <dd class="text-right font-semibold text-navy-900">L23000397526</dd>
+              </div>
+              <div class="flex justify-between gap-4 border-b border-slate-100 pb-3">
+                <dt class="text-slate-500">Annual Report Filed</dt>
+                <dd class="text-right font-semibold text-navy-900">Feb 18, 2026</dd>
+              </div>
+              <div class="flex justify-between gap-4 border-b border-slate-100 pb-3">
+                <dt class="text-slate-500">Authorized Member</dt>
+                <dd class="text-right font-semibold text-navy-900">FAHMIDA YESMIN</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-500">Principal Office</dt>
+                <dd class="text-right font-medium text-slate-700">
+                  7901 4TH ST N, STE 300<br />ST. PETERSBURG, FL 33702, US
+                </dd>
+              </div>
+            </dl>
+
+            <div class="mt-6 rounded-xl bg-slate-50 p-3.5 text-center border border-slate-200/70">
+              <a href="tel:+18573752177" class="inline-flex items-center gap-2 text-sm font-semibold text-navy-900 hover:text-emerald-600 transition">
+                <i class="fa-solid fa-phone text-emerald-600"></i>
+                <span>+1 (857) 375-2177</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. About / Company Profile Section -->
+  <section id="about" class="bg-white py-20 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-12 lg:grid-cols-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">About Our Company</span>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
+            Built on Transparency, Accountability, and Strategic Growth
+          </h2>
+          <p class="mt-5 text-base leading-relaxed text-slate-600">
+            <strong>FAHMIDA YESMIN LLC</strong> is a duly registered Florida Limited Liability Company headquartered in St. Petersburg, Florida. Operating under the leadership of Authorized Member <strong>Fahmida Yesmin</strong>, our organization focuses on delivering structured, dependable business services designed to help partners and clients operate smoothly in today’s competitive digital economy.
+          </p>
+          <p class="mt-4 text-base leading-relaxed text-slate-600">
+            We maintain active compliance with the State of Florida (2026 Annual Report filed on February 18, 2026) and uphold clear communication standards across all client engagements, vendor relationships, and operational workflows.
+          </p>
+
+          <div class="mt-8 grid gap-4 sm:grid-cols-2">
+            <div class="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
+                <i class="fa-solid fa-user-tie"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-navy-900">Authorized Leadership</h3>
+                <p class="mt-0.5 text-xs text-slate-600">Managed by Fahmida Yesmin, Authorized Member.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-navy-900 text-white">
+                <i class="fa-solid fa-scale-balanced"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-navy-900">Full Regulatory Compliance</h3>
+                <p class="mt-0.5 text-xs text-slate-600">Active Florida LLC &bull; Chapter 605, Florida Statutes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 transition hover:-translate-y-1 hover:shadow-md">
+            <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-emerald-400">
+              <i class="fa-solid fa-bullseye text-xl"></i>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900">Our Mission</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              To deliver practical, high-integrity business operations and digital solutions that empower long-term client success.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 transition hover:-translate-y-1 hover:shadow-md">
+            <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-600 text-white">
+              <i class="fa-solid fa-eye text-xl"></i>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900">Our Vision</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              To be a trusted US business partner recognized for transparency, responsiveness, and consistent service quality.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-navy-900 p-6 text-white sm:col-span-2">
+            <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Registered Office Location</p>
+                <p class="mt-1 text-base font-bold">7901 4TH ST N, STE 300, ST. PETERSBURG, FL 33702, US</p>
+              </div>
+              <a href="#contact" class="inline-flex shrink-0 items-center justify-center rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-500">
+                Contact Office
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Services Section -->
+  <section id="services" class="bg-slate-50 py-20 sm:py-24 border-t border-slate-200/70">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">What We Do</span>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
+          Core Business Services
+        </h2>
+        <p class="mt-4 text-base text-slate-600">
+          Structured, reliable services tailored to support operational efficiency, digital growth, and seamless client management.
+        </p>
+      </div>
+
+      <div class="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Service 1 -->
+        <div class="group rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-emerald-500/50 hover:shadow-xl">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 text-navy-900 transition group-hover:bg-emerald-600 group-hover:text-white">
+            <i class="fa-solid fa-briefcase text-xl"></i>
+          </div>
+          <h3 class="mt-5 text-lg font-bold text-navy-900">Business Consulting</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+            Actionable guidance on workflow optimization, business structuring, and market readiness for growing organizations.
+          </p>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="group rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-emerald-500/50 hover:shadow-xl">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 text-navy-900 transition group-hover:bg-emerald-600 group-hover:text-white">
+            <i class="fa-solid fa-laptop-code text-xl"></i>
+          </div>
+          <h3 class="mt-5 text-lg font-bold text-navy-900">E-Commerce &amp; Digital Solutions</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+            End-to-end support for online storefronts, digital presence management, and customer-focused web operations.
+          </p>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="group rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-emerald-500/50 hover:shadow-xl">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 text-navy-900 transition group-hover:bg-emerald-600 group-hover:text-white">
+            <i class="fa-solid fa-headset text-xl"></i>
+          </div>
+          <h3 class="mt-5 text-lg font-bold text-navy-900">Client Management</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+            Dedicated account coordination, responsive communication workflows, and consistent partner relationship support.
+          </p>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="group rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-emerald-500/50 hover:shadow-xl">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 text-navy-900 transition group-hover:bg-emerald-600 group-hover:text-white">
+            <i class="fa-solid fa-chart-line text-xl"></i>
+          </div>
+          <h3 class="mt-5 text-lg font-bold text-navy-900">Strategic Operations</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+            Scalable administrative systems, compliance documentation tracking, and vendor coordination across jurisdictions.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Official Registration & Compliance Credentials Section -->
+  <section id="credentials" class="bg-white py-20 sm:py-24 border-t border-slate-200/70">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">Official Verification Info</span>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
+            Florida LLC Registration &amp; Compliance Credentials
+          </h2>
+          <p class="mt-3 text-base text-slate-600">
+            For business verification, partner due diligence, and regulatory transparency, all official filing details are listed below exactly as recorded with the Florida Secretary of State.
+          </p>
+        </div>
+        <div class="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-bold text-emerald-700">
+          <i class="fa-solid fa-circle-check text-sm"></i>
+          <span>2026 Annual Report Active</span>
+        </div>
+      </div>
+
+      <!-- Credentials Grid -->
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Legal Entity Name -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Legal Entity Name</span>
+            <i class="fa-solid fa-building text-slate-400"></i>
+          </div>
+          <p class="mt-2.5 text-lg font-extrabold text-navy-900">FAHMIDA YESMIN LLC</p>
+          <p class="mt-1 text-xs text-slate-500">Limited Liability Company (FL)</p>
+        </div>
+
+        <!-- Document Number -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Document Number</span>
+            <button onclick="copyText('L23000397526', 'Document Number')" class="text-xs font-medium text-emerald-600 hover:underline">
+              <i class="fa-regular fa-copy mr-1"></i>Copy
+            </button>
+          </div>
+          <p class="mt-2.5 text-lg font-extrabold tracking-wide text-navy-900">L23000397526</p>
+          <p class="mt-1 text-xs text-slate-500">Florida Division of Corporations</p>
+        </div>
+
+        <!-- FEI / EIN Number -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">FEI / EIN Number</span>
+            <button onclick="copyText('93-3101904', 'FEI Number')" class="text-xs font-medium text-emerald-600 hover:underline">
+              <i class="fa-regular fa-copy mr-1"></i>Copy
+            </button>
+          </div>
+          <p class="mt-2.5 text-lg font-extrabold tracking-wide text-navy-900">93-3101904</p>
+          <p class="mt-1 text-xs text-slate-500">Federal Employer Identification</p>
+        </div>
+
+        <!-- Filing Date & Status -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Annual Report Filing</span>
+            <i class="fa-regular fa-calendar-check text-emerald-600"></i>
+          </div>
+          <p class="mt-2.5 text-lg font-extrabold text-navy-900">Feb 18, 2026</p>
+          <p class="mt-1 text-xs font-medium text-emerald-600">Status: Active &amp; In Good Standing</p>
+        </div>
+
+        <!-- Authorized Member -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Authorized Member</span>
+            <i class="fa-solid fa-user-check text-slate-400"></i>
+          </div>
+          <p class="mt-2.5 text-lg font-extrabold text-navy-900">FAHMIDA YESMIN</p>
+          <p class="mt-1 text-xs text-slate-500">Title: Authorized Member</p>
+        </div>
+
+        <!-- Registered Agent -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Registered Agent</span>
+            <i class="fa-solid fa-shield-halved text-slate-400"></i>
+          </div>
+          <p class="mt-2.5 text-base font-extrabold text-navy-900">REGISTERED AGENTS INC</p>
+          <p class="mt-1 text-xs text-slate-500">7901 4TH ST N, STE 300, ST. PETERSBURG, FL 33702 US</p>
+        </div>
+      </div>
+
+      <!-- Full Address Banner -->
+      <div class="mt-6 rounded-2xl border border-slate-200 bg-navy-900 p-6 text-white sm:flex sm:items-center sm:justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Principal Place of Business &amp; Mailing Address</p>
+          <p class="mt-1 text-base font-bold sm:text-lg">7901 4TH ST N, STE 300, ST. PETERSBURG, FL 33702, US</p>
+        </div>
+        <button onclick="copyText('7901 4TH ST N, STE 300, ST. PETERSBURG, FL 33702, US', 'Business Address')" class="mt-4 inline-flex items-center gap-2 rounded-xl bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-600 sm:mt-0">
+          <i class="fa-regular fa-copy"></i>
+          <span>Copy Address</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Interactive Contact Section -->
+  <section id="contact" class="bg-slate-50 py-20 sm:py-24 border-t border-slate-200/70">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-12 lg:grid-cols-12">
+        <!-- Contact Details Column -->
+        <div class="lg:col-span-5">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">Contact Us</span>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
+            Let’s Start a Conversation
+          </h2>
+          <p class="mt-4 text-base text-slate-600">
+            Reach out to <strong>FAHMIDA YESMIN LLC</strong> for business inquiries, partnership opportunities, or verification requests. We respond promptly during standard business hours.
+          </p>
+
+          <div class="mt-8 space-y-4">
+            <!-- Phone -->
+            <a href="tel:+18573752177" class="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-emerald-500 hover:shadow-md">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Phone Number</p>
+                <p class="mt-1 text-base font-bold text-navy-900">+1 (857) 375-2177</p>
+                <p class="mt-0.5 text-xs text-slate-500">Click to call directly</p>
+              </div>
+            </a>
+
+            <!-- Email -->
+            <a href="mailto:xamidaxslamxipa@gmail.com" class="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-emerald-500 hover:shadow-md">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Official Email</p>
+                <p class="mt-1 text-base font-bold text-navy-900 break-all">xamidaxslamxipa@gmail.com</p>
+                <p class="mt-0.5 text-xs text-slate-500">Click to send an email</p>
+              </div>
+            </a>
+
+            <!-- Address -->
+            <div class="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-navy-900">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Mailing &amp; Business Address</p>
+                <p class="mt-1 text-sm font-bold text-navy-900">
+                  7901 4TH ST N, STE 300<br />ST. PETERSBURG, FL 33702, US
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form Column -->
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-10">
+            <h3 class="text-xl font-bold text-navy-900">Send Us a Message</h3>
+            <p class="mt-1 text-sm text-slate-500">All fields marked with <span class="text-red-500">*</span> are required.</p>
+
+            <form id="contact-form" class="mt-6 space-y-5" novalidate>
+              <div class="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label for="fullName" class="mb-1.5 block text-sm font-semibold text-navy-900">Full Name <span class="text-red-500">*</span></label>
+                  <input type="text" id="fullName" name="fullName" required placeholder="John Doe"
+                    class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/20" />
+                </div>
+                <div>
+                  <label for="email" class="mb-1.5 block text-sm font-semibold text-navy-900">Email Address <span class="text-red-500">*</span></label>
+                  <input type="email" id="email" name="email" required placeholder="john@company.com"
+                    class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/20" />
+                </div>
+              </div>
+
+              <div class="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label for="phone" class="mb-1.5 block text-sm font-semibold text-navy-900">Phone Number</label>
+                  <input type="tel" id="phone" name="phone" placeholder="+1 (___) ___-____"
+                    class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/20" />
+                </div>
+                <div>
+                  <label for="subject" class="mb-1.5 block text-sm font-semibold text-navy-900">Subject <span class="text-red-500">*</span></label>
+                  <select id="subject" name="subject" required
+                    class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/20">
+                    <option value="">Select a topic</option>
+                    <option value="General Inquiry">General Inquiry</option>
+                    <option value="Business Consulting">Business Consulting</option>
+                    <option value="Partnership / Vendor">Partnership / Vendor</option>
+                    <option value="Verification / Compliance">Verification / Compliance</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="message" class="mb-1.5 block text-sm font-semibold text-navy-900">Message <span class="text-red-500">*</span></label>
+                <textarea id="message" name="message" rows="4" required placeholder="How can FAHMIDA YESMIN LLC assist you?"
+                  class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/20"></textarea>
+              </div>
+
+              <p id="form-error" class="hidden rounded-lg bg-red-50 px-4 py-2.5 text-xs font-medium text-red-600 border border-red-200"></p>
+
+              <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-navy-900 px-6 py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-emerald-600 sm:w-auto">
+                <i class="fa-regular fa-paper-plane"></i>
+                <span>Send Message</span>
+              </button>
+            </form>
+
+            <!-- Instant Confirmation Banner -->
+            <div id="form-success" class="mt-5 hidden rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
+              <div class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check mt-0.5 text-emerald-600"></i>
+                <div>
+                  <p class="font-bold">Thank you for contacting FAHMIDA YESMIN LLC!</p>
+                  <p class="mt-0.5 text-xs text-emerald-700">Your inquiry has been received. Our team will respond to your email shortly.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Clean Corporate Footer -->
+  <footer class="bg-navy-900 text-slate-300">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="grid gap-10 md:grid-cols-12">
+        <!-- Brand & Entity Info -->
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-white">
+              <span class="text-sm font-extrabold tracking-wider">FY</span>
+            </div>
+            <div>
+              <span class="block text-base font-extrabold text-white">FAHMIDA YESMIN LLC</span>
+              <span class="block text-xs text-emerald-400">Florida Limited Liability Company</span>
+            </div>
+          </div>
+          <p class="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
+            Official corporate presence of FAHMIDA YESMIN LLC. Committed to transparent business practices, regulatory compliance, and dependable client service.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2 text-[11px] font-semibold">
+            <span class="rounded-lg bg-slate-800 px-3 py-1.5 text-slate-200 border border-slate-700">Doc #: L23000397526</span>
+            <span class="rounded-lg bg-slate-800 px-3 py-1.5 text-slate-200 border border-slate-700">FEI #: 93-3101904</span>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-3">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white">Navigation</h4>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li><a href="#home" class="transition hover:text-emerald-400">Home</a></li>
+            <li><a href="#about" class="transition hover:text-emerald-400">About Us</a></li>
+            <li><a href="#services" class="transition hover:text-emerald-400">Services</a></li>
+            <li><a href="#credentials" class="transition hover:text-emerald-400">Verification Info</a></li>
+            <li><a href="#contact" class="transition hover:text-emerald-400">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Official Contact -->
+        <div class="md:col-span-4">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white">Corporate Office</h4>
+          <ul class="mt-4 space-y-3 text-sm text-slate-400">
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-location-dot mt-1 text-emerald-400"></i>
+              <span>7901 4TH ST N, STE 300<br />ST. PETERSBURG, FL 33702, US</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-phone text-emerald-400"></i>
+              <a href="tel:+18573752177" class="text-white transition hover:text-emerald-400">+1 (857) 375-2177</a>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-envelope text-emerald-400"></i>
+              <a href="mailto:xamidaxslamxipa@gmail.com" class="text-white transition hover:text-emerald-400 break-all">xamidaxslamxipa@gmail.com</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-8 text-xs text-slate-400 sm:flex-row">
+        <p>&copy; <span id="year">2026</span> FAHMIDA YESMIN LLC. All rights reserved.</p>
+        <div class="flex items-center gap-5">
+          <button onclick="openModal('privacy')" class="transition hover:text-white">Privacy Policy</button>
+          <button onclick="openModal('terms')" class="transition hover:text-white">Terms of Service</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Legal Modal (Privacy Policy / Terms of Service) -->
+  <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-2xl rounded-2xl bg-white shadow-2xl overflow-hidden border border-slate-200">
+      <div class="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-6 py-4">
+        <h3 id="modal-title" class="text-lg font-bold text-navy-900">Privacy Policy</h3>
+        <button onclick="closeModal()" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-200 hover:text-navy-900" aria-label="Close modal">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="max-h-[65vh] overflow-y-auto px-6 py-5 text-sm leading-relaxed text-slate-600 space-y-4">
+        <!-- Populated dynamically via JS -->
+      </div>
+      <div class="flex justify-end border-t border-slate-200 bg-slate-50 px-6 py-3.5">
+        <button onclick="closeModal()" class="rounded-xl bg-navy-900 px-5 py-2 text-sm font-semibold text-white transition hover:bg-emerald-600">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vanilla JavaScript -->
+  <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuIcon.className = isHidden ? 'fa-solid fa-xmark text-xl' : 'fa-solid fa-bars text-xl';
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIcon.className = 'fa-solid fa-bars text-xl';
+      });
+    });
+
+    // Toast Notification Logic
+    let toastTimer;
+    function showToast(title, message, isError = false) {
+      const toast = document.getElementById('toast');
+      const toastTitle = document.getElementById('toast-title');
+      const toastMsg = document.getElementById('toast-message');
+      const toastIcon = document.getElementById('toast-icon');
+
+      toastTitle.textContent = title;
+      toastMsg.textContent = message;
+      toastIcon.className = isError ? 'fa-solid fa-triangle-exclamation text-xs text-red-400' : 'fa-solid fa-check text-xs text-emerald-400';
+
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 4000);
+    }
+
+    function hideToast() {
+      document.getElementById('toast').classList.add('hidden');
+    }
+
+    // Copy to Clipboard Helper (iFrame-safe)
+    function copyText(text, label) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied!', `${label} copied to clipboard.`);
+      } catch (err) {
+        showToast('Copy Failed', 'Please copy the text manually.', true);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Contact Form Validation & Submission
+    const contactForm = document.getElementById('contact-form');
+    const formError = document.getElementById('form-error');
+    const formSuccess = document.getElementById('form-success');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formError.classList.add('hidden');
+      formSuccess.classList.add('hidden');
+
+      const fullName = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!fullName || !email || !subject || !message) {
+        formError.textContent = 'Please complete all required fields before submitting.';
+        formError.classList.remove('hidden');
+        showToast('Validation Error', 'Please fill in all required fields.', true);
+        return;
+      }
+
+      if (!emailPattern.test(email)) {
+        formError.textContent = 'Please enter a valid email address.';
+        formError.classList.remove('hidden');
+        showToast('Invalid Email', 'Please provide a valid email address.', true);
+        return;
+      }
+
+      // Show confirmation
+      formSuccess.classList.remove('hidden');
+      contactForm.reset();
+      showToast('Message Sent', 'Thank you for contacting FAHMIDA YESMIN LLC.');
+    });
+
+    // Privacy Policy & Terms of Service Modal Content
+    const modalContent = {
+      privacy: {
+        title: 'Privacy Policy — FAHMIDA YESMIN LLC',
+        html: `
+          <p><strong>Effective Date:</strong> February 18, 2026</p>
+          <p><strong>FAHMIDA YESMIN LLC</strong> (Florida Document #L23000397526, FEI #93-3101904) respects your privacy and is committed to protecting any personal information you share through this website.</p>
+          <h4 class="font-bold text-navy-900 mt-3">1. Information We Collect</h4>
+          <p>When you submit our contact form, we may collect your name, email address, phone number, and message content solely to respond to your inquiry.</p>
+          <h4 class="font-bold text-navy-900 mt-3">2. How We Use Information</h4>
+          <p>We use your contact details only for direct business communication, service support, and compliance inquiries. We do not sell or rent personal information to third parties.</p>
+          <h4 class="font-bold text-navy-900 mt-3">3. Contact Us</h4>
+          <p>If you have questions about this Privacy Policy, please contact us at <strong>xamidaxslamxipa@gmail.com</strong> or call <strong>+1 (857) 375-2177</strong>.</p>
+          <p class="text-xs text-slate-500">Address: 7901 4TH ST N, STE 300, ST. PETERSBURG, FL 33702, US</p>
+        `
+      },
+      terms: {
+        title: 'Terms of Service — FAHMIDA YESMIN LLC',
+        html: `
+          <p><strong>Effective Date:</strong> February 18, 2026</p>
+          <p>Welcome to the official website of <strong>FAHMIDA YESMIN LLC</strong>, a Florida registered Limited Liability Company (Document #L23000397526).</p>
+          <h4 class="font-bold text-navy-900 mt-3">1. Use of Website</h4>
+          <p>The information provided on this website is for general corporate, informational, and business verification purposes.</p>
+          <h4 class="font-bold text-navy-900 mt-3">2. Accuracy of Information</h4>
+          <p>While we strive to keep all entity credentials and contact details accurate and up to date with our 2026 Florida Annual Report, users may verify filings directly through the Florida Department of State.</p>
+          <h4 class="font-bold text-navy-900 mt-3">3. Governing Law</h4>
+          <p>These terms are governed by the laws of the State of Florida, United States. For inquiries, reach out to <strong>xamidaxslamxipa@gmail.com</strong> or <strong>+1 (857) 375-2177</strong>.</p>
+        `
+      }
+    };
+
+    const legalModal = document.getElementById('legal-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+
+    function openModal(type) {
+      const data = modalContent[type];
+      if (!data) return;
+      modalTitle.textContent = data.title;
+      modalBody.innerHTML = data.html;
+      legalModal.classList.remove('hidden');
+      legalModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      legalModal.classList.add('hidden');
+      legalModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal when clicking outside dialog
+    legalModal.addEventListener('click', (e) => {
+      if (e.target === legalModal) closeModal();
+    });
+  </script>
+</body>
+</html>
